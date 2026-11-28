@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://g5l6qbdgr4s"]
+
+[ext_resource type="Script" uid="uid://b0uu6a3x8nvff" path="res://scripts/brick.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bo7jnvyp4u0c8" path="res://assets/tilemap_packed.png" id="2_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_brick"]
+size = Vector2(18, 18)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Brick" type="StaticBody2D" unique_id=1929035675 groups=["bricks"]]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=529672164]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(162, 0, 18, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=446497483]
+shape = SubResource("RectangleShape2D_brick")
+
+[node name="BreakParticles" type="CPUParticles2D" parent="." unique_id=1862848587]
+emitting = false
+amount = 16
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(7, 7)
+spread = 180.0
+gravity = Vector2(0, 350)
+initial_velocity_min = 60.0
+initial_velocity_max = 160.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_fade")

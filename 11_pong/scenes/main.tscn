@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://by67tro1aqjy8"]
+
+[ext_resource type="Script" uid="uid://c3v16pnmigvrx" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bh43tlq0g2ah5" path="res://assets/crate_tile.png" id="2_crate"]
+[ext_resource type="Texture2D" uid="uid://cqsow277mtpwt" path="res://assets/dot_tile.png" id="2_dot"]
+[ext_resource type="Texture2D" uid="uid://b4b6n6s2xl0n3" path="res://assets/grass_tile.png" id="2_grass"]
+[ext_resource type="Texture2D" uid="uid://8wd4qs0b2n02" path="res://assets/tilemap_packed.png" id="2_tiles"]
+[ext_resource type="PackedScene" uid="uid://cyl831o8lk2g6" path="res://scenes/paddle.tscn" id="3_paddle"]
+[ext_resource type="PackedScene" uid="uid://c21fo7ode4nin" path="res://scenes/ball.tscn" id="4_ball"]
+[ext_resource type="AudioStream" uid="uid://cus7u36wgkkff" path="res://assets/sounds/goal.ogg" id="5_goal"]
+[ext_resource type="LabelSettings" uid="uid://bewxcjbtuag4i" path="res://assets/message_label_settings.tres" id="7_msg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(20, 180)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dim"]
+bg_color = Color(0.11764706, 0.105882354, 0.18039216, 0.8)
+
+[node name="Main" type="Node2D" unique_id=1202036692]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=216562313]
+texture_repeat = 2
+position = Vector2(-8, -8)
+texture = ExtResource("2_grass")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 336, 196)
+
+[node name="CenterLine" type="Sprite2D" parent="." unique_id=609265127]
+texture_repeat = 2
+position = Vector2(152, 16)
+texture = ExtResource("2_dot")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 144)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1958411957]
+collision_mask = 0
+
+[node name="TopCrates" type="Sprite2D" parent="Walls" unique_id=1958411958]
+texture_repeat = 2
+position = Vector2(-8, 0)
+texture = ExtResource("2_crate")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 336, 16)
+
+[node name="BottomCrates" type="Sprite2D" parent="Walls" unique_id=1958411959]
+texture_repeat = 2
+position = Vector2(-8, 164)
+texture = ExtResource("2_crate")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 336, 16)
+
+[node name="TopShape" type="CollisionShape2D" parent="Walls" unique_id=1627455947]
+position = Vector2(160, 8)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BottomShape" type="CollisionShape2D" parent="Walls" unique_id=466998463]
+position = Vector2(160, 172)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="LeftGoalZone" type="Area2D" parent="." unique_id=357704086]
+position = Vector2(-22, 90)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGoalZone" unique_id=42818719]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="RightGoalZone" type="Area2D" parent="." unique_id=1960817895]
+position = Vector2(342, 90)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightGoalZone" unique_id=1763590254]
+shape = SubResource("RectangleShape2D_goal")
+
+[node name="LeftPaddle" parent="." unique_id=1587511587 node_paths=PackedStringArray("ball") instance=ExtResource("3_paddle")]
+position = Vector2(16, 90)
+ball = NodePath("../Ball")
+
+[node name="RightPaddle" parent="." unique_id=1607983467 node_paths=PackedStringArray("ball") instance=ExtResource("3_paddle")]
+position = Vector2(304, 90)
+up_action = "p2_up"
+down_action = "p2_down"
+ball = NodePath("../Ball")
+
+[node name="Ball" parent="." unique_id=2767059 instance=ExtResource("4_ball")]
+position = Vector2(160, 90)
+
+[node name="ServeTimer" type="Timer" parent="." unique_id=2002769268]
+one_shot = true
+autostart = true
+
+[node name="GoalSound" type="AudioStreamPlayer" parent="." unique_id=195430106]
+stream = ExtResource("5_goal")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1846950043]
+anchor_mode = 0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1563928457]
+
+[node name="LeftScoreDigit" type="Sprite2D" parent="HUD" unique_id=1103600540]
+position = Vector2(136, 32)
+texture = ExtResource("2_tiles")
+hframes = 20
+vframes = 9
+frame = 160
+
+[node name="RightScoreDigit" type="Sprite2D" parent="HUD" unique_id=1953642156]
+position = Vector2(184, 32)
+texture = ExtResource("2_tiles")
+hframes = 20
+vframes = 9
+frame = 160
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1520840858]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_dim")
+text = "Left player wins"
+label_settings = ExtResource("7_msg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="LeftGoalZone" to="." method="_on_left_goal_zone_body_entered"]
+[connection signal="body_entered" from="RightGoalZone" to="." method="_on_right_goal_zone_body_entered"]
+[connection signal="timeout" from="ServeTimer" to="." method="_on_serve_timer_timeout"]

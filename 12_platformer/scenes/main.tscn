@@ -1,0 +1,180 @@
+[gd_scene format=4 uid="uid://bt2vg4xgblugi"]
+
+[ext_resource type="Script" uid="uid://jujamitfueh4" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="TileSet" uid="uid://cq7dy4yxvhoqp" path="res://assets/tileset.tres" id="2_tileset"]
+[ext_resource type="PackedScene" uid="uid://bmxkywqta1r2j" path="res://scenes/coin.tscn" id="3_coin"]
+[ext_resource type="PackedScene" path="res://scenes/spikes.tscn" id="4_spikes"]
+[ext_resource type="PackedScene" uid="uid://dralfuocgl832" path="res://scenes/enemy.tscn" id="5_enemy"]
+[ext_resource type="PackedScene" uid="uid://flcvhn1gxqhm" path="res://scenes/flag.tscn" id="6_flag"]
+[ext_resource type="PackedScene" uid="uid://da2csey316528" path="res://scenes/player.tscn" id="7_player"]
+[ext_resource type="Texture2D" path="res://assets/heart_full.tres" id="8_full"]
+[ext_resource type="Texture2D" path="res://assets/heart_empty.tres" id="9_empty"]
+[ext_resource type="FontFile" uid="uid://d0fddm4w26qiy" path="res://assets/fonts/Montserrat-Bold.ttf" id="10_font"]
+[ext_resource type="AudioStream" uid="uid://cn7tbbkxuhhl6" path="res://assets/sounds/coin.ogg" id="11_coin"]
+[ext_resource type="AudioStream" uid="uid://smmgnn01qcsh" path="res://assets/sounds/win.ogg" id="12_win"]
+[ext_resource type="AudioStream" uid="uid://bwrnur1bij6bs" path="res://assets/sounds/game_over.ogg" id="13_over"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_death"]
+size = Vector2(1400, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font = ExtResource("10_font")
+font_size = 10
+font_color = Color(1, 0.973, 0.925, 1)
+outline_size = 3
+outline_color = Color(0.169, 0.145, 0.255, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_message"]
+font = ExtResource("10_font")
+font_size = 18
+font_color = Color(1, 0.973, 0.925, 1)
+outline_size = 5
+outline_color = Color(0.169, 0.145, 0.255, 1)
+
+[node name="Main" type="Node2D" unique_id=1691825443]
+script = ExtResource("1_script")
+heart_full = ExtResource("8_full")
+heart_empty = ExtResource("9_empty")
+
+[node name="Decoration" type="TileMapLayer" parent="." unique_id=97186634]
+tile_map_data = PackedByteArray("AAACAAEAAAANAAcAAAADAAEAAAAOAAcAAAAEAAEAAAAPAAcAAAAMAAIAAAANAAcAAAANAAIAAAAOAAcAAAAOAAIAAAAPAAcAAAAaAAEAAAANAAcAAAAbAAEAAAAOAAcAAAAcAAEAAAAPAAcAAAAoAAIAAAANAAcAAAApAAIAAAAOAAcAAAAqAAIAAAAPAAcAAAA1AAEAAAANAAcAAAA2AAEAAAAOAAcAAAA3AAEAAAAPAAcAAAABAAcAAAAGAAYAAAAIAAcAAAAEAAYAAAAMAAcAAAAGAAYAAAANAAcAAAAFAAYAAAAhAAcAAAAGAAYAAAAsAAcAAAAEAAYAAAAwAAcAAAAGAAYAAAA4AAcAAAAFAAYAAAA=")
+tile_set = ExtResource("2_tileset")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=17934631]
+tile_map_data = PackedByteArray("AAAAAAgAAAACAAEAAAAAAAkAAAACAAYAAAAAAAoAAAACAAYAAAABAAgAAAACAAEAAAABAAkAAAACAAYAAAABAAoAAAACAAYAAAACAAgAAAACAAEAAAACAAkAAAACAAYAAAACAAoAAAACAAYAAAADAAgAAAACAAEAAAADAAkAAAACAAYAAAADAAoAAAACAAYAAAAEAAgAAAACAAEAAAAEAAkAAAACAAYAAAAEAAoAAAACAAYAAAAFAAgAAAACAAEAAAAFAAkAAAACAAYAAAAFAAoAAAACAAYAAAAGAAgAAAACAAEAAAAGAAkAAAACAAYAAAAGAAoAAAACAAYAAAAHAAgAAAACAAEAAAAHAAkAAAACAAYAAAAHAAoAAAACAAYAAAAIAAgAAAACAAEAAAAIAAkAAAACAAYAAAAIAAoAAAACAAYAAAAJAAgAAAACAAEAAAAJAAkAAAACAAYAAAAJAAoAAAACAAYAAAAKAAgAAAACAAEAAAAKAAkAAAACAAYAAAAKAAoAAAACAAYAAAALAAgAAAACAAEAAAALAAkAAAACAAYAAAALAAoAAAACAAYAAAAMAAgAAAACAAEAAAAMAAkAAAACAAYAAAAMAAoAAAACAAYAAAANAAgAAAADAAEAAAANAAkAAAADAAYAAAANAAoAAAADAAYAAAAQAAgAAAABAAEAAAAQAAkAAAABAAYAAAAQAAoAAAABAAYAAAARAAgAAAACAAEAAAARAAkAAAACAAYAAAARAAoAAAACAAYAAAASAAgAAAACAAEAAAASAAkAAAACAAYAAAASAAoAAAACAAYAAAATAAgAAAACAAEAAAATAAkAAAACAAYAAAATAAoAAAACAAYAAAAUAAgAAAACAAEAAAAUAAkAAAACAAYAAAAUAAoAAAACAAYAAAAVAAgAAAACAAEAAAAVAAkAAAACAAYAAAAVAAoAAAACAAYAAAAWAAgAAAACAAEAAAAWAAkAAAACAAYAAAAWAAoAAAACAAYAAAAXAAcAAAABAAEAAAAXAAgAAAACAAYAAAAXAAkAAAACAAYAAAAXAAoAAAACAAYAAAAYAAcAAAACAAEAAAAYAAgAAAACAAYAAAAYAAkAAAACAAYAAAAYAAoAAAACAAYAAAAZAAcAAAACAAEAAAAZAAgAAAACAAYAAAAZAAkAAAACAAYAAAAZAAoAAAACAAYAAAAaAAcAAAACAAEAAAAaAAgAAAACAAYAAAAaAAkAAAACAAYAAAAaAAoAAAACAAYAAAAbAAcAAAADAAEAAAAbAAgAAAADAAYAAAAbAAkAAAADAAYAAAAbAAoAAAADAAYAAAAfAAgAAAABAAEAAAAfAAkAAAABAAYAAAAfAAoAAAABAAYAAAAgAAgAAAACAAEAAAAgAAkAAAACAAYAAAAgAAoAAAACAAYAAAAhAAgAAAACAAEAAAAhAAkAAAACAAYAAAAhAAoAAAACAAYAAAAiAAgAAAACAAEAAAAiAAkAAAACAAYAAAAiAAoAAAACAAYAAAAjAAgAAAACAAEAAAAjAAkAAAACAAYAAAAjAAoAAAACAAYAAAAkAAgAAAACAAEAAAAkAAkAAAACAAYAAAAkAAoAAAACAAYAAAAlAAgAAAACAAEAAAAlAAkAAAACAAYAAAAlAAoAAAACAAYAAAAmAAgAAAACAAEAAAAmAAkAAAACAAYAAAAmAAoAAAACAAYAAAAnAAgAAAACAAEAAAAnAAkAAAACAAYAAAAnAAoAAAACAAYAAAAoAAgAAAACAAEAAAAoAAkAAAACAAYAAAAoAAoAAAACAAYAAAApAAgAAAACAAEAAAApAAkAAAACAAYAAAApAAoAAAACAAYAAAAqAAgAAAACAAEAAAAqAAkAAAACAAYAAAAqAAoAAAACAAYAAAArAAgAAAACAAEAAAArAAkAAAACAAYAAAArAAoAAAACAAYAAAAsAAgAAAADAAEAAAAsAAkAAAADAAYAAAAsAAoAAAADAAYAAAAvAAgAAAABAAEAAAAvAAkAAAABAAYAAAAvAAoAAAABAAYAAAAwAAgAAAACAAEAAAAwAAkAAAACAAYAAAAwAAoAAAACAAYAAAAxAAgAAAACAAEAAAAxAAkAAAACAAYAAAAxAAoAAAACAAYAAAAyAAgAAAACAAEAAAAyAAkAAAACAAYAAAAyAAoAAAACAAYAAAAzAAgAAAACAAEAAAAzAAkAAAACAAYAAAAzAAoAAAACAAYAAAA0AAgAAAACAAEAAAA0AAkAAAACAAYAAAA0AAoAAAACAAYAAAA1AAgAAAACAAEAAAA1AAkAAAACAAYAAAA1AAoAAAACAAYAAAA2AAgAAAACAAEAAAA2AAkAAAACAAYAAAA2AAoAAAACAAYAAAA3AAgAAAACAAEAAAA3AAkAAAACAAYAAAA3AAoAAAACAAYAAAA4AAgAAAACAAEAAAA4AAkAAAACAAYAAAA4AAoAAAACAAYAAAA5AAgAAAACAAEAAAA5AAkAAAACAAYAAAA5AAoAAAACAAYAAAA6AAgAAAACAAEAAAA6AAkAAAACAAYAAAA6AAoAAAACAAYAAAA7AAgAAAACAAEAAAA7AAkAAAACAAYAAAA7AAoAAAACAAYAAAD///z/AAACAAYAAAA8APz/AAACAAYAAAD///3/AAACAAYAAAA8AP3/AAACAAYAAAD///7/AAACAAYAAAA8AP7/AAACAAYAAAD/////AAACAAYAAAA8AP//AAACAAYAAAD//wAAAAACAAYAAAA8AAAAAAACAAYAAAD//wEAAAACAAYAAAA8AAEAAAACAAYAAAD//wIAAAACAAYAAAA8AAIAAAACAAYAAAD//wMAAAACAAYAAAA8AAMAAAACAAYAAAD//wQAAAACAAYAAAA8AAQAAAACAAYAAAD//wUAAAACAAYAAAA8AAUAAAACAAYAAAD//wYAAAACAAYAAAA8AAYAAAACAAYAAAD//wcAAAACAAYAAAA8AAcAAAACAAYAAAD//wgAAAACAAYAAAA8AAgAAAACAAYAAAD//wkAAAACAAYAAAA8AAkAAAACAAYAAAD//woAAAACAAYAAAA8AAoAAAACAAYAAAAFAAYAAAABAAAAAAAGAAYAAAACAAAAAAAHAAYAAAADAAAAAAASAAYAAAABAAAAAAATAAYAAAACAAAAAAAUAAYAAAADAAAAAAAdAAYAAAAAAAAAAAAkAAYAAAABAAAAAAAlAAYAAAACAAAAAAAmAAYAAAACAAAAAAAnAAYAAAACAAAAAAAoAAYAAAADAAAAAAAyAAYAAAABAAAAAAAzAAYAAAACAAAAAAA0AAYAAAADAAAAAAA=")
+tile_set = ExtResource("2_tileset")
+
+[node name="Coins" type="Node2D" parent="." unique_id=379044124]
+
+[node name="Coin" parent="Coins" unique_id=1936061493 instance=ExtResource("3_coin")]
+position = Vector2(63, 135)
+
+[node name="Coin2" parent="Coins" unique_id=229803165 instance=ExtResource("3_coin")]
+position = Vector2(99, 99)
+
+[node name="Coin3" parent="Coins" unique_id=1717851698 instance=ExtResource("3_coin")]
+position = Vector2(117, 99)
+
+[node name="Coin4" parent="Coins" unique_id=515689994 instance=ExtResource("3_coin")]
+position = Vector2(135, 99)
+
+[node name="Coin5" parent="Coins" unique_id=365789095 instance=ExtResource("3_coin")]
+position = Vector2(279, 99)
+
+[node name="Coin6" parent="Coins" unique_id=1661211996 instance=ExtResource("3_coin")]
+position = Vector2(351, 99)
+
+[node name="Coin7" parent="Coins" unique_id=1308837636 instance=ExtResource("3_coin")]
+position = Vector2(459, 117)
+
+[node name="Coin8" parent="Coins" unique_id=1205079165 instance=ExtResource("3_coin")]
+position = Vector2(531, 99)
+
+[node name="Coin9" parent="Coins" unique_id=796258056 instance=ExtResource("3_coin")]
+position = Vector2(675, 99)
+
+[node name="Coin10" parent="Coins" unique_id=837275012 instance=ExtResource("3_coin")]
+position = Vector2(711, 99)
+
+[node name="Coin11" parent="Coins" unique_id=2043233550 instance=ExtResource("3_coin")]
+position = Vector2(927, 99)
+
+[node name="Coin12" parent="Coins" unique_id=232311826 instance=ExtResource("3_coin")]
+position = Vector2(1035, 135)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=86234210]
+
+[node name="Spikes" parent="Hazards" unique_id=812337548 instance=ExtResource("4_spikes")]
+position = Vector2(189, 135)
+
+[node name="Spikes2" parent="Hazards" unique_id=317698196 instance=ExtResource("4_spikes")]
+position = Vector2(621, 135)
+
+[node name="Spikes3" parent="Hazards" unique_id=1756818721 instance=ExtResource("4_spikes")]
+position = Vector2(765, 135)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1930724926]
+
+[node name="Enemy" parent="Enemies" unique_id=1869554503 instance=ExtResource("5_enemy")]
+position = Vector2(351, 138)
+
+[node name="Enemy2" parent="Enemies" unique_id=1616692097 instance=ExtResource("5_enemy")]
+position = Vector2(693, 102)
+
+[node name="Enemy3" parent="Enemies" unique_id=806744540 instance=ExtResource("5_enemy")]
+position = Vector2(981, 138)
+
+[node name="Flag" parent="." unique_id=976174003 instance=ExtResource("6_flag")]
+position = Vector2(1053, 144)
+
+[node name="Player" parent="." unique_id=2145460634 instance=ExtResource("7_player")]
+position = Vector2(45, 134)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=84581881]
+position = Vector2(540, 215)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1887107198]
+shape = SubResource("RectangleShape2D_death")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1379627396]
+
+[node name="CoinsLabel" type="Label" parent="HUD" unique_id=762314111]
+offset_left = 6.0
+offset_top = 3.0
+offset_right = 96.0
+offset_bottom = 19.0
+pivot_offset = Vector2(20, 8)
+text = "Coins: 0 / 12"
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="Hearts" type="HBoxContainer" parent="HUD" unique_id=1100501164]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -60.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 20.0
+grow_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="Heart1" type="TextureRect" parent="HUD/Hearts" unique_id=91911619]
+layout_mode = 2
+texture = ExtResource("8_full")
+
+[node name="Heart2" type="TextureRect" parent="HUD/Hearts" unique_id=1113128050]
+layout_mode = 2
+texture = ExtResource("8_full")
+
+[node name="Heart3" type="TextureRect" parent="HUD/Hearts" unique_id=1665695920]
+layout_mode = 2
+texture = ExtResource("8_full")
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=529234673]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 90)
+text = "Level complete"
+label_settings = SubResource("LabelSettings_message")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=1082079498]
+stream = ExtResource("11_coin")
+volume_db = -6.0
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=2083901514]
+stream = ExtResource("12_win")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=327051113]
+stream = ExtResource("13_over")
+
+[connection signal="body_entered" from="Flag" to="." method="_on_flag_body_entered"]
+[connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]

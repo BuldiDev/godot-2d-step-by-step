@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bnkatre24vbv1"]
+
+[ext_resource type="Script" uid="uid://dis8yj5rbjrec" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="Theme" uid="uid://cie1t4ha7xbfy" path="res://assets/menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://lknt4xi0fx3w" path="res://scripts/juicy_button.gd" id="3_button"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1101462138]
+process_mode = 3
+layer = 10
+script = ExtResource("1_pause")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=901935715]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.11764706, 0.105882354, 0.18039216, 0.8)
+
+[node name="Panel" type="PanelContainer" parent="Overlay" unique_id=1787817907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Overlay/Panel" unique_id=810816954]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Overlay/Panel/Menu" unique_id=1912567667]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/Panel/Menu" unique_id=1535572738]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Resume"
+script = ExtResource("3_button")
+is_back_button = true
+
+[node name="MainMenuButton" type="Button" parent="Overlay/Panel/Menu" unique_id=1291770416]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Main Menu"
+script = ExtResource("3_button")
+is_back_button = true
+
+[connection signal="pressed" from="Overlay/Panel/Menu/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Overlay/Panel/Menu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

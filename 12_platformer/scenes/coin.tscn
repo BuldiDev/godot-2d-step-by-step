@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bmxkywqta1r2j"]
+
+[ext_resource type="Script" uid="uid://b682y2jobw4of" path="res://scripts/coin.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://d1jnmqnkadnxi" path="res://assets/tilemap_packed.png" id="2_tiles"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin0"]
+atlas = ExtResource("2_tiles")
+region = Rect2(198, 126, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coin1"]
+atlas = ExtResource("2_tiles")
+region = Rect2(216, 126, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_coin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coin1")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_coin"]
+radius = 6.0
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Coin" type="Area2D" unique_id=820073050 groups=["coins"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=653968485]
+sprite_frames = SubResource("SpriteFrames_coin")
+animation = &"spin"
+autoplay = "spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160609955]
+shape = SubResource("CircleShape2D_coin")
+
+[node name="SparkleParticles" type="CPUParticles2D" parent="." unique_id=1241238674]
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 60.0
+damping_min = 60.0
+damping_max = 80.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.957, 0.706, 0.106, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

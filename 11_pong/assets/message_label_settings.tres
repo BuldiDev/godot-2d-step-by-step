@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://upybasv3oatwc"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/Montserrat-Bold.ttf" id="1_font"]
+
+[resource]
+line_spacing = 2.0
+font = ExtResource("1_font")
+font_size = 15
+font_color = Color(1, 0.972549, 0.9254902, 1)

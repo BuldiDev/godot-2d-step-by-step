@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://flcvhn1gxqhm"]
+
+[ext_resource type="Texture2D" uid="uid://d1jnmqnkadnxi" path="res://assets/tilemap_packed.png" id="1_tiles"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wave0"]
+atlas = ExtResource("1_tiles")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wave1"]
+atlas = ExtResource("1_tiles")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wave0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wave1")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flag"]
+size = Vector2(10, 36)
+
+[node name="Flag" type="Area2D" unique_id=1312507926]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508141603]
+position = Vector2(0, -9)
+texture = ExtResource("1_tiles")
+region_enabled = true
+region_rect = Rect2(198, 108, 18, 18)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1913094141]
+position = Vector2(0, -27)
+sprite_frames = SubResource("SpriteFrames_flag")
+animation = &"wave"
+autoplay = "wave"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1120332106]
+position = Vector2(-4, -18)
+shape = SubResource("RectangleShape2D_flag")

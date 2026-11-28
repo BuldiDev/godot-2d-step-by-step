@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bq5vu016e70qo"]
+
+[ext_resource type="Script" uid="uid://bimvp2refsrtj" path="res://scripts/bullet.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cwncpbnhdqk8q" path="res://assets/images/tiles_packed.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://7j55u3yosfgp" path="res://assets/images/particle.png" id="3"]
+
+[sub_resource type="Curve" id="Curve_1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(10, 12)
+
+[node name="Bullet" type="Area2D" unique_id=753698457 groups=["bullets"]]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1")
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=1387776474]
+amount = 12
+texture = ExtResource("3")
+lifetime = 0.2
+gravity = Vector2(0, 0)
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_1")
+color = Color(1, 0.7411765, 0.1254902, 0.7)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=310979191]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1275176743]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1132310022]
+rect = Rect2(-8, -8, 16, 16)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" path="res://assets/images/pixel_digits.png" id="1"]
+
+[resource]
+font = ExtResource("1")
+font_size = 16

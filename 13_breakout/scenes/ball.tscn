@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dyteggnrostim"]
+
+[ext_resource type="Script" uid="uid://dqkiayojkkpm1" path="res://scripts/ball.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bo7jnvyp4u0c8" path="res://assets/tilemap_packed.png" id="2_tiles"]
+[ext_resource type="AudioStream" uid="uid://yylvg2fsxitv" path="res://assets/sounds/bounce.ogg" id="3_bounce"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 6.0
+
+[node name="Ball" type="CharacterBody2D" unique_id=1879223183]
+collision_layer = 4
+collision_mask = 11
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="TrailParticles" type="CPUParticles2D" parent="." unique_id=1437697378]
+emitting = false
+amount = 40
+lifetime = 0.35
+gravity = Vector2(0, 0)
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+color = Color(0.957, 0.706, 0.106, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1576577897]
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(198, 126, 18, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063635831]
+shape = SubResource("CircleShape2D_ball")
+
+[node name="BounceSound" type="AudioStreamPlayer" parent="." unique_id=412896043]
+stream = ExtResource("3_bounce")
+volume_db = -6.0

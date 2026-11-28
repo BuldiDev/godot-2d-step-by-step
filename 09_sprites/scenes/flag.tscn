@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dtd4dsr6p2pia"]
+
+[ext_resource type="Texture2D" uid="uid://baa7rx6ydnw5n" path="res://assets/tilemap_packed.png" id="1_tiles"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("1_tiles")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("1_tiles")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flag"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 4.0
+}]
+
+[node name="Flag" type="AnimatedSprite2D" unique_id=1153618390]
+sprite_frames = SubResource("SpriteFrames_flag")
+animation = &"wave"
+autoplay = "wave"

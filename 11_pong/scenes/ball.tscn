@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c21fo7ode4nin"]
+
+[ext_resource type="Script" uid="uid://bbppj33kju63g" path="res://scripts/ball.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://8wd4qs0b2n02" path="res://assets/tilemap_packed.png" id="2_tex"]
+[ext_resource type="AudioStream" uid="uid://dlsxbt8mo2mr" path="res://assets/sounds/hit.ogg" id="3_hit"]
+[ext_resource type="AudioStream" uid="uid://cfu052ofplvv2" path="res://assets/sounds/wall.ogg" id="4_wall"]
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+colors = PackedColorArray(1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ball"]
+size = Vector2(12, 12)
+
+[node name="Ball" type="CharacterBody2D" unique_id=6389785]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1846775519]
+amount = 30
+lifetime = 0.3
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(0.17254902, 0.77254903, 0.9647059, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468084388]
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(126, 54, 18, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440211888]
+shape = SubResource("RectangleShape2D_ball")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=396218673]
+stream = ExtResource("3_hit")
+
+[node name="WallSound" type="AudioStreamPlayer" parent="." unique_id=787236006]
+stream = ExtResource("4_wall")

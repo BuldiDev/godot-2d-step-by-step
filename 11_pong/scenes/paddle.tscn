@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cyl831o8lk2g6"]
+
+[ext_resource type="Script" uid="uid://b4t4566etp5jg" path="res://scripts/paddle.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://p00vktx6cc62" path="res://assets/pole_tile.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_paddle"]
+size = Vector2(6, 36)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1924340106 groups=["paddles"]]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1802824800]
+texture_repeat = 2
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(6, 0, 6, 36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=657484585]
+shape = SubResource("RectangleShape2D_paddle")

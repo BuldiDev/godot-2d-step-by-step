@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dp46dcskpe6cw"]
+
+[ext_resource type="Script" uid="uid://df2oa2ljikcoe" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="FontFile" uid="uid://n5sjlpi341em" path="res://assets/fonts/Montserrat-Bold.ttf" id="2_font"]
+[ext_resource type="AudioStream" uid="uid://bpoomxjf86tx2" path="res://assets/sounds/eat.wav" id="3_eat"]
+[ext_resource type="AudioStream" uid="uid://dtjrluj21rbhp" path="res://assets/sounds/death.wav" id="4_death"]
+[ext_resource type="PackedScene" uid="uid://bnkatre24vbv1" path="res://scenes/pause_menu.tscn" id="5_pause"]
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font = ExtResource("2_font")
+font_size = 10
+font_color = Color(1, 0.972549, 0.9254902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_message"]
+line_spacing = 1.0
+font = ExtResource("2_font")
+font_size = 11
+font_color = Color(1, 0.972549, 0.9254902, 1)
+outline_size = 5
+outline_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+
+[node name="Main" type="Node2D" unique_id=1601009843]
+script = ExtResource("1_main")
+
+[node name="StepTimer" type="Timer" parent="." unique_id=1148323507]
+wait_time = 0.16
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=691716434]
+anchor_mode = 0
+
+[node name="EatParticles" type="CPUParticles2D" parent="." unique_id=1177444483]
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 65.0
+damping_min = 50.0
+damping_max = 75.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(0.9882353, 0.40784314, 0.23137255, 1)
+
+[node name="DeathParticles" type="CPUParticles2D" parent="." unique_id=14915064]
+emitting = false
+amount = 32
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 95.0
+damping_min = 50.0
+damping_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_shrink")
+color = Color(0.95686275, 0.7058824, 0.105882354, 1)
+
+[node name="EatSound" type="AudioStreamPlayer" parent="." unique_id=1232700835]
+stream = ExtResource("3_eat")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=112071581]
+stream = ExtResource("4_death")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1667675246]
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1646188874]
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 107.0
+offset_bottom = 19.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_score")
+
+[node name="BestLabel" type="Label" parent="HUD" unique_id=1602506509]
+offset_left = 213.0
+offset_top = 5.0
+offset_right = 313.0
+offset_bottom = 19.0
+text = "Best: 0"
+label_settings = SubResource("LabelSettings_score")
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1722391904]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over
+Press Enter to restart"
+label_settings = SubResource("LabelSettings_message")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" parent="." unique_id=1289471981 instance=ExtResource("5_pause")]
+visible = false
+
+[connection signal="timeout" from="StepTimer" to="." method="_on_step_timer_timeout"]

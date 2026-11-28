@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c47xaj8bscyky"]
+
+[ext_resource type="Script" uid="uid://dxp5bi78nr23g" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://leluh16vojhu" path="res://assets/crate_tile.png" id="2_crate"]
+[ext_resource type="Texture2D" uid="uid://dhbbk5ynyjnt0" path="res://assets/floor_tile.png" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://bc72djftr1p8g" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://bdx42tvvf8p2n" path="res://scenes/coin.tscn" id="4_coin"]
+[ext_resource type="LabelSettings" uid="uid://drnownnyufl34" path="res://assets/hud_label_settings.tres" id="5_hud"]
+[ext_resource type="AudioStream" uid="uid://di4ocf8f0uppv" path="res://assets/sounds/time_up.ogg" id="5_snd"]
+[ext_resource type="LabelSettings" uid="uid://bl8begkr5hbig" path="res://assets/message_label_settings.tres" id="6_msg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(320, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(16, 180)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dim"]
+bg_color = Color(1, 0.972549, 0.9254902, 0.8)
+
+[node name="Main" type="Node2D" unique_id=1470829594]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1022606472]
+texture_repeat = 2
+position = Vector2(-2, 0)
+texture = ExtResource("2_crate")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 324, 180)
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1022606473]
+texture_repeat = 2
+position = Vector2(16, 18)
+texture = ExtResource("2_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 288, 144)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1596766347]
+collision_mask = 0
+
+[node name="TopShape" type="CollisionShape2D" parent="Walls" unique_id=1276495116]
+position = Vector2(160, 9)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="BottomShape" type="CollisionShape2D" parent="Walls" unique_id=1879399920]
+position = Vector2(160, 171)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="LeftShape" type="CollisionShape2D" parent="Walls" unique_id=1301147796]
+position = Vector2(8, 90)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="RightShape" type="CollisionShape2D" parent="Walls" unique_id=426514436]
+position = Vector2(312, 90)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Coins" type="Node2D" parent="." unique_id=613210174]
+
+[node name="Coin" parent="Coins" unique_id=723851519 instance=ExtResource("4_coin")]
+position = Vector2(66, 52)
+
+[node name="Coin2" parent="Coins" unique_id=301986645 instance=ExtResource("4_coin")]
+position = Vector2(244, 46)
+
+[node name="Coin3" parent="Coins" unique_id=756798336 instance=ExtResource("4_coin")]
+position = Vector2(262, 136)
+
+[node name="Coin4" parent="Coins" unique_id=1261452026 instance=ExtResource("4_coin")]
+position = Vector2(84, 138)
+
+[node name="Coin5" parent="Coins" unique_id=1465105327 instance=ExtResource("4_coin")]
+position = Vector2(176, 40)
+
+[node name="Player" parent="." unique_id=1840679706 instance=ExtResource("3_player")]
+position = Vector2(160, 96)
+
+[node name="GameTimer" type="Timer" parent="." unique_id=2028237561]
+wait_time = 30.0
+one_shot = true
+autostart = true
+
+[node name="TimeUpSound" type="AudioStreamPlayer" parent="." unique_id=1556516453]
+stream = ExtResource("5_snd")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=725250944]
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=634525933]
+offset_left = 20.0
+offset_top = 2.0
+offset_right = 100.0
+offset_bottom = 16.0
+text = "Score: 0"
+label_settings = ExtResource("5_hud")
+
+[node name="TimeLabel" type="Label" parent="HUD" unique_id=1636042981]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 2.0
+offset_right = -20.0
+offset_bottom = 16.0
+grow_horizontal = 0
+text = "Time: 30"
+label_settings = ExtResource("5_hud")
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1385019394]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_dim")
+text = "Time's up!"
+label_settings = ExtResource("6_msg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

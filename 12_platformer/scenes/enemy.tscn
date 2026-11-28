@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dralfuocgl832"]
+
+[ext_resource type="Script" uid="uid://dilfjrtjn6udw" path="res://scripts/enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cdovsvjrngto5" path="res://assets/tilemap_characters_packed.png" id="2_chars"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk0"]
+atlas = ExtResource("2_chars")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk1"]
+atlas = ExtResource("2_chars")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enemy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk1")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_damage"]
+size = Vector2(12, 10)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=374592049 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=69272144]
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_enemy")
+animation = &"walk"
+autoplay = "walk"
+offset = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1478169167]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=130806584]
+position = Vector2(-8, 0)
+target_position = Vector2(0, 12)
+
+[node name="DamageZone" type="Area2D" parent="." unique_id=1121384911]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=513633221]
+shape = SubResource("RectangleShape2D_damage")
+
+[connection signal="body_entered" from="DamageZone" to="." method="_on_damage_zone_body_entered"]

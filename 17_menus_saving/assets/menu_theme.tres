@@ -1,0 +1,109 @@
+[gd_resource type="Theme" format=3 uid="uid://cie1t4ha7xbfy"]
+
+[ext_resource type="FontFile" uid="uid://n5sjlpi341em" path="res://assets/fonts/Montserrat-Bold.ttf" id="1_bold"]
+[ext_resource type="Texture2D" uid="uid://utmge2s0qpvo" path="res://assets/tilemap_packed.png" id="2_tiles"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gold"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(162, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(162, 0, 18, 18)
+modulate_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(162, 18, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heart_empty"]
+atlas = ExtResource("2_tiles")
+region = Rect2(108, 36, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_heart_full"]
+atlas = ExtResource("2_tiles")
+region = Rect2(72, 36, 18, 18)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(162, 0, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slider"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 5.0
+texture_margin_top = 7.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(162, 18, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_tiles")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(306, 0, 54, 54)
+
+[resource]
+default_font = ExtResource("1_bold")
+default_font_size = 10
+Button/colors/font_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Button/colors/font_focus_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Button/colors/font_hover_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Button/colors/font_hover_pressed_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Button/colors/font_pressed_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Button/styles/focus = SubResource("StyleBoxTexture_gold")
+Button/styles/hover = SubResource("StyleBoxTexture_gold")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_pressed")
+Button/styles/normal = SubResource("StyleBoxTexture_normal")
+Button/styles/pressed = SubResource("StyleBoxTexture_pressed")
+HSlider/icons/grabber = SubResource("AtlasTexture_heart_empty")
+HSlider/icons/grabber_highlight = SubResource("AtlasTexture_heart_full")
+HSlider/styles/focus = SubResource("StyleBoxEmpty_focus")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_slider_fill")
+HSlider/styles/slider = SubResource("StyleBoxTexture_slider")
+Label/colors/font_color = Color(1, 0.972549, 0.9254902, 1)
+Label/colors/font_outline_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+Label/constants/outline_size = 3
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")

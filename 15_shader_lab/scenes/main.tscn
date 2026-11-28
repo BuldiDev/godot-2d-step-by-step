@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://3acufjt16lnw"]
+
+[ext_resource type="Script" uid="uid://cu0rv2svu0vom" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dmdbh7sij6aob" path="res://assets/images/background.png" id="2"]
+[ext_resource type="Shader" uid="uid://hmoemw50wody" path="res://shaders/scrolling_background.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://36nspmsxxut6" path="res://assets/images/ship.png" id="4"]
+[ext_resource type="Shader" uid="uid://caj5d5fsew1s7" path="res://shaders/hit_flash.gdshader" id="5"]
+[ext_resource type="Shader" uid="uid://b2oa0rv16ps7a" path="res://shaders/outline.gdshader" id="6"]
+[ext_resource type="Shader" uid="uid://d2aout1vt54tq" path="res://shaders/dissolve.gdshader" id="7"]
+[ext_resource type="Texture2D" uid="uid://cq606bwuxbud7" path="res://assets/images/water.png" id="8"]
+[ext_resource type="Shader" uid="uid://dpqbkvierhqa8" path="res://shaders/water.gdshader" id="9"]
+[ext_resource type="Shader" uid="uid://cqa6eqlhe3p12" path="res://shaders/crt.gdshader" id="10"]
+[ext_resource type="LabelSettings" path="res://assets/lab_label.tres" id="11"]
+[ext_resource type="FontFile" uid="uid://dn3pwnj6o0dd5" path="res://assets/fonts/Montserrat-Bold.ttf" id="12"]
+[ext_resource type="Texture2D" uid="uid://b2d1pdcjxhu8q" path="res://assets/images/hero.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://dn6owvgjrn5mh" path="res://assets/images/coin.png" id="14"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("3")
+shader_parameter/scroll_speed = Vector2(0.05, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("5")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("6")
+shader_parameter/outline_color = Color(0.9372549, 0.35686275, 0.35686275, 1)
+shader_parameter/thickness = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1"]
+frequency = 0.15
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1"]
+width = 22
+height = 22
+noise = SubResource("FastNoiseLite_1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dissolve"]
+shader = ExtResource("7")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1")
+shader_parameter/progress = 0.0
+shader_parameter/edge_width = 0.1
+shader_parameter/edge_color = Color(0.9372549, 0.35686275, 0.35686275, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("9")
+shader_parameter/amplitude = 0.06
+shader_parameter/frequency = 25.0
+shader_parameter/speed = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("12")
+font_size = 11
+font_color = Color(0.16862746, 0.14509805, 0.25490198, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("10")
+shader_parameter/strength = 0.0
+shader_parameter/scanline_count = 180.0
+shader_parameter/scanline_darkness = 0.2
+shader_parameter/curvature = 0.12
+shader_parameter/vignette = 1.4
+
+[node name="Main" type="Node2D" unique_id=1751681844]
+script = ExtResource("1")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=875520110]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_bg")
+texture = ExtResource("2")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 180)
+
+[node name="FlashShip" type="Sprite2D" parent="." unique_id=235767914]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(64, 76)
+scale = Vector2(2, 2)
+texture = ExtResource("4")
+
+[node name="OutlineHero" type="Sprite2D" parent="." unique_id=2095818566]
+material = SubResource("ShaderMaterial_outline")
+position = Vector2(160, 76)
+scale = Vector2(2, 2)
+texture = ExtResource("13")
+
+[node name="DissolveCoin" type="Sprite2D" parent="." unique_id=1604099633]
+material = SubResource("ShaderMaterial_dissolve")
+position = Vector2(256, 76)
+scale = Vector2(2, 2)
+texture = ExtResource("14")
+
+[node name="Water" type="Sprite2D" parent="." unique_id=245233724]
+material = SubResource("ShaderMaterial_water")
+position = Vector2(0, 140)
+texture = ExtResource("8")
+centered = false
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=269782433]
+
+[node name="TitleLabel" type="Label" parent="HUD" unique_id=2142920779]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 110.0
+offset_bottom = 21.0
+text = "Shader Lab"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="CRTLabel" type="Label" parent="HUD" unique_id=1746888963]
+offset_left = 210.0
+offset_top = 9.0
+offset_right = 310.0
+offset_bottom = 19.0
+text = "C  CRT screen"
+label_settings = ExtResource("11")
+horizontal_alignment = 2
+
+[node name="FlashLabel" type="Label" parent="HUD" unique_id=667456165]
+offset_left = 24.0
+offset_top = 112.0
+offset_right = 104.0
+offset_bottom = 122.0
+text = "F  hit flash"
+label_settings = ExtResource("11")
+horizontal_alignment = 1
+
+[node name="OutlineLabel" type="Label" parent="HUD" unique_id=892581579]
+offset_left = 120.0
+offset_top = 112.0
+offset_right = 200.0
+offset_bottom = 122.0
+text = "O  outline color"
+label_settings = ExtResource("11")
+horizontal_alignment = 1
+
+[node name="DissolveLabel" type="Label" parent="HUD" unique_id=1405856195]
+offset_left = 216.0
+offset_top = 112.0
+offset_right = 296.0
+offset_bottom = 122.0
+text = "D  dissolve"
+label_settings = ExtResource("11")
+horizontal_alignment = 1
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=959941823]
+layer = 2
+
+[node name="CRT" type="ColorRect" parent="CRTLayer" unique_id=77315777]
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
