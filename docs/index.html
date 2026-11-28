@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godot 2D, Step by Step. Play the games</title>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Space;src:url(fonts/space-grotesk-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Space;src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Space;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+:root{--ink:#2B2541;--paper:#F4EBDD;--blue:#478CBF;--coral:#EF5B5B;--cream:#FFF8EC}
+*{box-sizing:border-box;margin:0}
+body{font-family:Space,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(to right,rgba(43,37,65,.055) 2px,transparent 2px),linear-gradient(to bottom,rgba(43,37,65,.055) 2px,transparent 2px);background-size:62px 62px}
+header{max-width:1100px;margin:0 auto;padding:64px 24px 28px}
+h1{font:800 clamp(48px,9vw,104px)/.9 Bricolage,sans-serif;letter-spacing:-.05em}
+h1 span{display:inline-block;background:var(--coral);color:var(--cream);font-size:.34em;letter-spacing:-.02em;padding:.25em .5em;margin-left:.3em;vertical-align:.4em}
+header p{font-size:20px;max-width:640px;margin-top:22px;line-height:1.5}
+header p b{color:#3A78A8}
+main{background:var(--blue);background-image:linear-gradient(to right,#62A0CF 4px,transparent 4px),linear-gradient(to bottom,#62A0CF 4px,transparent 4px);background-size:62px 62px;padding:48px 24px 64px}
+.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--cream);border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 0 rgba(43,37,65,.22);transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.th{aspect-ratio:16/10;background:#DFF6F5;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ch{font:700 12px Space;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+h2{font:800 26px/1.05 Bricolage,sans-serif;letter-spacing:-.02em}
+.tx p{font-size:15px;line-height:1.4}
+small{font-size:13px;color:#5b5578;margin-top:auto;padding-top:8px}
+.tx b{align-self:flex-start;margin-top:10px;background:var(--ink);color:var(--cream);padding:9px 20px;border-radius:99px;font-size:15px}
+footer{max-width:1100px;margin:0 auto;padding:32px 24px 56px;font-size:15px;line-height:1.6}
+footer a{color:#3A78A8;font-weight:700}
+</style></head><body>
+<header><h1>Godot 2D<span>Step by Step.</span></h1>
+<p>Play the eight games of the book in your browser. <b>Click inside the game</b> first, so that it receives the keyboard. Every game opens in a few seconds and works on a computer with a keyboard.</p></header>
+<main><div class="grid">
+<a class="card" href="10_coins/"><div class="th"><img src="thumbs/10_coins.png" alt="Collect the Coins"></div><div class="tx"><span class="ch">Chapter 10</span><h2>Collect the Coins</h2><p>Top-down. Grab the coins before the time runs out.</p><small>Arrow keys or WASD · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="11_pong/"><div class="th"><img src="thumbs/11_pong.png" alt="Pong"></div><div class="tx"><span class="ch">Chapter 11</span><h2>Pong</h2><p>Two players, one ball. First to the target score wins.</p><small>W / S and ↑ / ↓ · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="12_platformer/"><div class="th"><img src="thumbs/12_platformer.png" alt="Platformer"></div><div class="tx"><span class="ch">Chapter 12</span><h2>Platformer</h2><p>Run, jump, collect coins and reach the flag.</p><small>← → or A D · Space to jump · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="13_breakout/"><div class="th"><img src="thumbs/13_breakout.png" alt="Breakout"></div><div class="tx"><span class="ch">Chapter 13</span><h2>Breakout</h2><p>Launch the ball and break every brick.</p><small>← → or A D · Space to launch · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="14_shooter/"><div class="th"><img src="thumbs/14_shooter.png" alt="Space Shooter"></div><div class="tx"><span class="ch">Chapter 14</span><h2>Space Shooter</h2><p>Shoot down the planes and survive the waves.</p><small>Arrow keys or WASD · Space to shoot · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="15_shader_lab/"><div class="th"><img src="thumbs/15_shader_lab.png" alt="Shader Lab"></div><div class="tx"><span class="ch">Chapter 15</span><h2>Shader Lab</h2><p>Hit flash, outline, dissolve and a CRT screen.</p><small>F · O · D · C</small><b>Play</b></div></a>
+<a class="card" href="16_snake/"><div class="th"><img src="thumbs/16_snake.png" alt="Snake"></div><div class="tx"><span class="ch">Chapter 16</span><h2>Snake</h2><p>The classic, built on a grid without any physics.</p><small>Arrow keys or WASD · Enter to restart</small><b>Play</b></div></a>
+<a class="card" href="17_menus_saving/"><div class="th"><img src="thumbs/17_menus_saving.png" alt="Menus &amp; Saving"></div><div class="tx"><span class="ch">Chapter 17</span><h2>Menus &amp; Saving</h2><p>Menus, pause, settings and a saved best score.</p><small>Arrow keys or WASD · Esc to pause · Enter to restart</small><b>Play</b></div></a>
+</div></main>
+<footer>The complete Godot 4.7 projects of every chapter are in this repository, in the folders next to this page. Artwork and sounds by <a href="https://www.kenney.nl">Kenney</a> (CC0). Written by Antonino Baldanza.</footer>
+</body></html>

@@ -6,6 +6,10 @@ The complete Godot projects of the book **Godot 2D, Step by Step.** by Antonino 
 
 Every game in the book comes with its finished project, so you can compare your work with a working version whenever something does not behave as expected. All projects use **Godot 4.7** and the **Compatibility** renderer.
 
+## Play online
+
+All the games run in the browser: https://buldidev.github.io/godot-2d-step-by-step/ (the web exports live in the `docs` folder).
+
 ## Download
 
 Click the green **Code** button at the top of this page and choose **Download ZIP**. Extract the archive anywhere on your computer.
