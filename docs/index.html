@@ -8,38 +8,113 @@
 @font-face{font-family:Space;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
 :root{--ink:#2B2541;--paper:#F4EBDD;--blue:#478CBF;--coral:#EF5B5B;--cream:#FFF8EC}
 *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{font-family:Space,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(to right,rgba(43,37,65,.055) 2px,transparent 2px),linear-gradient(to bottom,rgba(43,37,65,.055) 2px,transparent 2px);background-size:62px 62px}
-header{max-width:1100px;margin:0 auto;padding:64px 24px 28px}
+header{max-width:1180px;margin:0 auto;padding:64px 24px 24px}
 h1{font:800 clamp(48px,9vw,104px)/.9 Bricolage,sans-serif;letter-spacing:-.05em}
 h1 span{display:inline-block;background:var(--coral);color:var(--cream);font-size:.34em;letter-spacing:-.02em;padding:.25em .5em;margin-left:.3em;vertical-align:.4em}
-header p{font-size:20px;max-width:640px;margin-top:22px;line-height:1.5}
+header p{font-size:20px;max-width:680px;margin-top:22px;line-height:1.5}
 header p b{color:#3A78A8}
-main{background:var(--blue);background-image:linear-gradient(to right,#62A0CF 4px,transparent 4px),linear-gradient(to bottom,#62A0CF 4px,transparent 4px);background-size:62px 62px;padding:48px 24px 64px}
-.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
-.card{display:flex;flex-direction:column;background:var(--cream);border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 0 rgba(43,37,65,.22);transition:transform .15s}
-.card:hover{transform:translateY(-4px)}
-.th{aspect-ratio:16/10;background:#DFF6F5;overflow:hidden}
-.th img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
-.tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-.ch{font:700 12px Space;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
-h2{font:800 26px/1.05 Bricolage,sans-serif;letter-spacing:-.02em}
-.tx p{font-size:15px;line-height:1.4}
-small{font-size:13px;color:#5b5578;margin-top:auto;padding-top:8px}
-.tx b{align-self:flex-start;margin-top:10px;background:var(--ink);color:var(--cream);padding:9px 20px;border-radius:99px;font-size:15px}
-footer{max-width:1100px;margin:0 auto;padding:32px 24px 56px;font-size:15px;line-height:1.6}
+nav{position:sticky;top:0;z-index:5;background:rgba(244,235,221,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink)}
+nav div{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{font:700 13px Space;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:7px 14px}
+nav a:hover{background:var(--ink);color:var(--cream)}
+.game{padding:72px 24px;display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.5fr);gap:48px;max-width:1180px;margin:0 auto;align-items:start;scroll-margin-top:60px}
+.game.alt .info{order:2}
+.game.alt{grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr)}
+.game.alt .stage{order:1}
+.ch{font:700 13px Space;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+h2{font:800 48px/1 Bricolage,sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+h3{font:700 13px Space;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 10px;color:#3A78A8}
+.desc{font-size:18px;line-height:1.55}
+.ctl,.learn{list-style:none;padding:0}
+.ctl li{display:flex;gap:12px;align-items:center;margin-bottom:8px;font-size:15px}
+.ctl li span{min-width:110px;color:#5b5578}
+.ctl li b{background:var(--ink);color:var(--cream);padding:4px 11px;border-radius:8px;font-weight:700;font-size:14px}
+.learn li{position:relative;padding-left:22px;margin-bottom:8px;line-height:1.45;font-size:15px}
+.learn li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--coral)}
+.open{display:inline-block;margin-top:22px;color:#3A78A8;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
+.stage{background:var(--blue);background-image:linear-gradient(to right,#62A0CF 4px,transparent 4px),linear-gradient(to bottom,#62A0CF 4px,transparent 4px);background-size:46px 46px;border-radius:32px;padding:22px;box-shadow:0 10px 0 rgba(43,37,65,.22);display:flex;justify-content:center}
+.frame{position:relative;width:100%;aspect-ratio:var(--ar);background:#1b1830;border-radius:18px;overflow:hidden;border:6px solid #C4DEF0}
+.portrait .frame{width:auto;height:min(78vh,720px);max-width:100%}
+.frame img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block;filter:brightness(.7)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.frame button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 20px Space;background:var(--coral);color:var(--cream);border:0;border-radius:99px;padding:16px 30px;cursor:pointer;box-shadow:0 6px 0 rgba(43,37,65,.3)}
+.frame button:hover{filter:brightness(1.08)}
+footer{max-width:1180px;margin:0 auto;padding:24px 24px 64px;font-size:15px;line-height:1.6;border-top:3px solid var(--ink)}
 footer a{color:#3A78A8;font-weight:700}
+@media(max-width:860px){.game,.game.alt{grid-template-columns:1fr;gap:28px;padding:48px 20px}.game.alt .info,.game.alt .stage{order:initial}h2{font-size:38px}}
 </style></head><body>
 <header><h1>Godot 2D<span>Step by Step.</span></h1>
-<p>Play the eight games of the book in your browser. <b>Click inside the game</b> first, so that it receives the keyboard. Every game opens in a few seconds and works on a computer with a keyboard.</p></header>
-<main><div class="grid">
-<a class="card" href="10_coins/"><div class="th"><img src="thumbs/10_coins.png" alt="Collect the Coins"></div><div class="tx"><span class="ch">Chapter 10</span><h2>Collect the Coins</h2><p>Top-down. Grab the coins before the time runs out.</p><small>Arrow keys or WASD · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="11_pong/"><div class="th"><img src="thumbs/11_pong.png" alt="Pong"></div><div class="tx"><span class="ch">Chapter 11</span><h2>Pong</h2><p>Two players, one ball. First to the target score wins.</p><small>W / S and ↑ / ↓ · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="12_platformer/"><div class="th"><img src="thumbs/12_platformer.png" alt="Platformer"></div><div class="tx"><span class="ch">Chapter 12</span><h2>Platformer</h2><p>Run, jump, collect coins and reach the flag.</p><small>← → or A D · Space to jump · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="13_breakout/"><div class="th"><img src="thumbs/13_breakout.png" alt="Breakout"></div><div class="tx"><span class="ch">Chapter 13</span><h2>Breakout</h2><p>Launch the ball and break every brick.</p><small>← → or A D · Space to launch · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="14_shooter/"><div class="th"><img src="thumbs/14_shooter.png" alt="Space Shooter"></div><div class="tx"><span class="ch">Chapter 14</span><h2>Space Shooter</h2><p>Shoot down the planes and survive the waves.</p><small>Arrow keys or WASD · Space to shoot · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="15_shader_lab/"><div class="th"><img src="thumbs/15_shader_lab.png" alt="Shader Lab"></div><div class="tx"><span class="ch">Chapter 15</span><h2>Shader Lab</h2><p>Hit flash, outline, dissolve and a CRT screen.</p><small>F · O · D · C</small><b>Play</b></div></a>
-<a class="card" href="16_snake/"><div class="th"><img src="thumbs/16_snake.png" alt="Snake"></div><div class="tx"><span class="ch">Chapter 16</span><h2>Snake</h2><p>The classic, built on a grid without any physics.</p><small>Arrow keys or WASD · Enter to restart</small><b>Play</b></div></a>
-<a class="card" href="17_menus_saving/"><div class="th"><img src="thumbs/17_menus_saving.png" alt="Menus &amp; Saving"></div><div class="tx"><span class="ch">Chapter 17</span><h2>Menus &amp; Saving</h2><p>Menus, pause, settings and a saved best score.</p><small>Arrow keys or WASD · Esc to pause · Enter to restart</small><b>Play</b></div></a>
-</div></main>
-<footer>The complete Godot 4.7 projects of every chapter are in this repository, in the folders next to this page. Artwork and sounds by <a href="https://www.kenney.nl">Kenney</a> (CC0). Written by Antonino Baldanza.</footer>
+<p>Play the eight games of the book right here, and read how each one works. <b>Click a game to start it, then click inside it</b> so that it receives the keyboard. The games need a computer with a keyboard.</p></header>
+<nav><div><a href="#10_coins">Collect the Coins</a><a href="#11_pong">Pong</a><a href="#12_platformer">Platformer</a><a href="#13_breakout">Breakout</a><a href="#14_shooter">Space Shooter</a><a href="#15_shader_lab">Shader Lab</a><a href="#16_snake">Snake</a><a href="#17_menus_saving">Menus &amp; Saving</a></div></nav>
+<section class="game" id="10_coins">
+<div class="info"><span class="ch">Chapter 10</span><h2>Collect the Coins</h2><p class="desc">A small top-down game: guide the astronaut around the room and grab as many coins as you can before the countdown ends. It is the first complete game of the book, so it touches almost everything a 2D game needs.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Move</span><b>Arrow keys or WASD</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>Scenes and instances: one coin scene used many times</li><li>Area2D pickups and your own signals</li><li>Timers, score and a HUD</li><li>Juice: particles, easing and sounds</li></ul>
+<a class="open" href="10_coins/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="10_coins/"><img src="thumbs/10_coins.png" alt="Collect the Coins"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game alt" id="11_pong">
+<div class="info"><span class="ch">Chapter 11</span><h2>Pong</h2><p class="desc">The classic for two players on one keyboard. Send the ball past your opponent to score. The first player to reach five points wins the match.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Left player</span><b>W / S</b></li><li><span>Right player</span><b>↑ / ↓</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>A ball that bounces off paddles and walls</li><li>Two players, two sets of input actions</li><li>Scoring, serving and a win condition</li><li>Sounds that react to every hit</li></ul>
+<a class="open" href="11_pong/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="11_pong/"><img src="thumbs/11_pong.png" alt="Pong"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game" id="12_platformer">
+<div class="info"><span class="ch">Chapter 12</span><h2>Platformer</h2><p class="desc">Run and jump across a level, collect the twelve coins, avoid sharp spikes and patrolling slimes, and reach the flag. You have three hearts: lose them all and it is game over.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Move</span><b>← → or A D</b></li><li><span>Jump</span><b>Space</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>Gravity, jumping and landing with a CharacterBody2D, plus details such as coyote time</li><li>A level painted with a TileMapLayer</li><li>A camera that follows the hero</li><li>Patrolling enemies, hearts, respawn and a finish flag</li></ul>
+<a class="open" href="12_platformer/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="12_platformer/"><img src="thumbs/12_platformer.png" alt="Platformer"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game alt" id="13_breakout">
+<div class="info"><span class="ch">Chapter 13</span><h2>Breakout</h2><p class="desc">Launch the ball with the paddle and break every brick. Do not let the ball fall: you have three hearts.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Move the paddle</span><b>← → or A D</b></li><li><span>Launch the ball</span><b>Space</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>A ball that moves with its own code, without gravity</li><li>Many bricks created from one scene</li><li>Score, lives and small animations</li><li>Game over and victory screens</li></ul>
+<a class="open" href="13_breakout/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="13_breakout/"><img src="thumbs/13_breakout.png" alt="Breakout"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game portrait" id="14_shooter">
+<div class="info"><span class="ch">Chapter 14</span><h2>Space Shooter</h2><p class="desc">A vertical shooter. Fly over the islands, shoot the enemy planes and survive as long as you can. The game has its own tall window, as on a phone.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Move</span><b>Arrow keys or WASD</b></li><li><span>Shoot</span><b>Space</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>Bullets and enemies with collision layers</li><li>Spawning waves of enemies</li><li>Explosions, score and pixel digits</li><li>A scrolling background</li></ul>
+<a class="open" href="14_shooter/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:9/16"><div class="frame" data-src="14_shooter/"><img src="thumbs/14_shooter.png" alt="Space Shooter"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game alt" id="15_shader_lab">
+<div class="info"><span class="ch">Chapter 15</span><h2>Shader Lab</h2><p class="desc">A playground of small shaders. Press the keys and watch the three sprites react, then switch the whole screen to an old CRT monitor.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Hit flash</span><b>F</b></li><li><span>Outline color</span><b>O</b></li><li><span>Dissolve</span><b>D</b></li><li><span>CRT screen</span><b>C</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>Your first fragment shaders</li><li>Hit flash, outline and dissolve effects</li><li>Water and a scrolling background</li><li>A full-screen CRT effect</li></ul>
+<a class="open" href="15_shader_lab/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="15_shader_lab/"><img src="thumbs/15_shader_lab.png" alt="Shader Lab"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game" id="16_snake">
+<div class="info"><span class="ch">Chapter 16</span><h2>Snake</h2><p class="desc">The arcade classic. Eat the hearts, grow longer and do not bite yourself or run into the hedge. Every heart makes the game a little faster.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Turn</span><b>Arrow keys or WASD</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>A game on a grid, with no physics</li><li>Vector2i and a timer-driven step</li><li>Growing a body and detecting self-collision</li><li>Score and game over</li></ul>
+<a class="open" href="16_snake/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="16_snake/"><img src="thumbs/16_snake.png" alt="Snake"><button type="button">▶ Click to play</button></div></div>
+</section>
+<section class="game alt" id="17_menus_saving">
+<div class="info"><span class="ch">Chapter 17</span><h2>Menus &amp; Saving</h2><p class="desc">Snake becomes a complete product: main menu, pause, settings and a best score that is saved. Play, die, close the page and your record is still there.</p>
+<h3>Controls</h3><ul class="ctl"><li><span>Choose</span><b>Arrow keys or WASD, Enter to confirm</b></li><li><span>Pause</span><b>Esc</b></li><li><span>Restart</span><b>Enter</b></li></ul>
+<h3>What you learn</h3><ul class="learn"><li>Menus built with Control nodes and containers</li><li>A pause menu and scene changes</li><li>Settings and best score saved with ConfigFile</li><li>Exporting the game, including to the web</li></ul>
+<a class="open" href="17_menus_saving/" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+<div class="stage" style="--ar:16/9"><div class="frame" data-src="17_menus_saving/"><img src="thumbs/17_menus_saving.png" alt="Menus &amp; Saving"><button type="button">▶ Click to play</button></div></div>
+</section>
+
+<footer>The complete Godot 4.7 project of every chapter is free to download from <a href="https://github.com/BuldiDev/godot-2d-step-by-step">the GitHub repository</a>. Artwork and sounds by <a href="https://www.kenney.nl">Kenney</a> (CC0). Written by Antonino Baldanza.</footer>
+<script>
+document.querySelectorAll('.frame').forEach(function(f){
+  f.querySelector('button').addEventListener('click',function(){
+    var i=document.createElement('iframe');
+    i.src=f.dataset.src; i.allow='autoplay; fullscreen; gamepad'; i.setAttribute('allowfullscreen','');
+    i.title='Game'; i.loading='eager';
+    f.innerHTML=''; f.appendChild(i);
+    i.addEventListener('load',function(){ try{i.contentWindow.focus();}catch(e){} });
+  });
+});
+</script>
 </body></html>
